@@ -1,0 +1,2 @@
+whisper_small_quantized
+whisper_large_v3_turbo_quantized

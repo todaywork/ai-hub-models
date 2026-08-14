@@ -1,0 +1,173 @@
+name: Sync Static Scorecard Assets
+
+env:
+  PYTHONUNBUFFERED: 1
+  VENV_PATH: build/ci-envs/qaihm-build
+  QAIHM_CI: 1
+  QAIHM_CI_USE_EDITABLE_INSTALL: 1
+
+on:
+  # Allows this workflow to be callable
+  workflow_call:
+    inputs:
+      models:
+        description: Models to Sync
+        required: false
+        type: string
+        default: all
+
+      deployments:
+        default: prod,staging,dev
+        type: string
+
+      branch_name:
+        description: Branch name to push updated configs to (dev/qaihm_bot/<name>).
+        type: string
+        required: false
+
+      create_pr:
+        description: Put up a PR with updated asset configs
+        default: false
+        type: boolean
+
+    outputs:
+      branch_name:
+        value: ${{ jobs.sync_models.outputs.branch_name }}
+
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Models to Sync
+        required: false
+        type: string
+        default: all
+
+      branch_name:
+        description: Branch name to push updated configs to (dev/qaihm_bot/<name>).
+        type: string
+        required: false
+
+      deployments:
+        default: prod,staging,dev
+        type: string
+
+      create_pr:
+        description: Put up a PR with updated asset configs
+        default: true
+        type: boolean
+
+jobs:
+  ##
+  ## Pre-commit hook rules check
+  ##
+  sync_models:
+    runs-on: [tetra-ubuntu-2204, self-hosted]
+    env:
+      PR_REF_NAME: dev/qaihm_bot/update-scorecard-assets-${{ inputs.branch_name == '' && github.run_id || inputs.branch_name }}
+      QAIHM_TEST_MODELS: ${{inputs.models}}
+      QAIHM_TEST_DEPLOYMENTS: ${{ inputs.deployments }}
+
+    outputs:
+      branch_name: ${{ steps.push_results.conclusion == 'success' && env.PR_REF_NAME || ''}}
+
+    name: Sync Static Model Assets to Hub Target Deployment
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: CI Setup
+        uses: ./.github/actions/ci-setup
+        with:
+          sudo-password: ${{ secrets.TETRASERVICE_PASSWORD }}
+          venv-path: ${{ env.VENV_PATH }}
+          hub-deployments: ${{ env.QAIHM_TEST_DEPLOYMENTS }},prod
+          hub-user-token-prod: ${{ secrets.HUB_USER_TOKEN_PROD }}
+          hub-user-token-staging: ${{ secrets.HUB_USER_TOKEN_STAGING }}
+          hub-user-token-dev: ${{ secrets.HUB_USER_TOKEN_DEV }}
+          hub-user-token-sandbox: ${{ secrets.HUB_USER_TOKEN_SANDBOX }}
+          hub-private-user-token-prod: ${{ secrets.HUB_PRIVATE_USER_TOKEN_PROD }}
+          hub-private-user-token-staging: ${{ secrets.HUB_PRIVATE_USER_TOKEN_STAGING }}
+          hub-private-user-token-dev: ${{ secrets.HUB_PRIVATE_USER_TOKEN_DEV }}
+
+      - name: Sync Models
+        id: sync-models
+        run: |
+          source ${{env.VENV_PATH}}/bin/activate
+          python -m qai_hub_models.scorecard.static.scripts.sync_model_assets
+
+      - name: Commit & Push Changes
+        id: push_results
+        run: |
+          # Checkout branch
+          git checkout -b ${{ env.PR_REF_NAME }}
+          #
+          # This commit should target main, so reset our ref to main and reset to main's history.
+          # We don't check out main because we want to keep any other changes in this branch.
+          # This makes sure this action is executing code from the branch it was kicked off with.
+          #
+          git fetch origin main
+          git reset origin/main
+          #
+          # git ls-files -co includes tracked and untracked files
+          # `git add` only perf yamls that have changed compared to main, and commit them.
+          #
+          git add src/qai_hub_models/scorecard/static/models/*.yaml
+          git -c user.name='qaihm-bot_QCOM' -c user.email=qaihm_bot@qti.qualcomm.com commit -m "[Automated] Sync Scorecard Model Assets | Models: ${{inputs.models}}" || true
+          git push --set-upstream origin ${{ env.PR_REF_NAME }} -f
+
+      - name: Create QAIHM PR
+        if: ${{ inputs.create_pr }}
+        id: create-qaihm-pr
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.STAGING_GH_TOKEN }}
+          result-encoding: string
+          retries: 3
+          script: |
+            const { repo, owner } = context.repo;
+            const head = '${{ env.PR_REF_NAME }}';
+            const base = 'main';
+
+            // Check for file changes. If we don't do this manually,
+            // we get an error message related to the PR being empty.
+            const { data: files } = await github.rest.repos.compareCommitsWithBasehead({
+                owner,
+                repo,
+                basehead: `${base}...${head}`,
+            });
+            if (files.files.length === 0) {
+                console.log('No changes detected, skipping PR creation.');
+                return 'No changes';
+            }
+
+            const result = await github.rest.pulls.create({
+                title: '[Automated] Sync Scorecard Model Assets',
+                owner,
+                repo,
+                head: head,
+                base: base,
+                body: [
+                'Sync assets for the following scorecard models:',
+                '',
+                '${{inputs.models}}',
+                ].join('\n')
+            });
+            const reviewerResult = await github.request(`POST /repos/${owner}/${repo}/pulls/${result.data.number}/requested_reviewers`, {
+                owner: owner,
+                repo: repo,
+                pull_number: result.data.number,
+                team_reviewers: ['ai-hub-models-reviewers'],
+            })
+            // Assign the PR to whoever triggered the run. Scheduled runs have
+            // no human triggerer, so leave those unassigned.
+            if (context.eventName !== 'schedule') {
+                await github.rest.issues.addAssignees({
+                    owner,
+                    repo,
+                    issue_number: result.data.number,
+                    assignees: ['${{ github.actor }}'],
+                });
+            }
+            return result.data.html_url

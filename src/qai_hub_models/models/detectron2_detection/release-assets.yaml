@@ -1,0 +1,38 @@
+precisions:
+  float:
+    universal_assets:
+      onnx:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-onnx-float.zip
+        tool_versions:
+          onnx_runtime: 1.27.1
+          qairt: 2.45.0.260326154327
+      qnn_dlc:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-qnn_dlc-float.zip
+        tool_versions:
+          qairt: 2.45.0.260326154327
+  w8a16:
+    universal_assets:
+      onnx:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-onnx-w8a16.zip
+        tool_versions:
+          onnx_runtime: 1.27.1
+          qairt: 2.45.0.260326154327
+      qnn_dlc:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-qnn_dlc-w8a16.zip
+        tool_versions:
+          qairt: 2.45.0.260326154327
+  w8a8:
+    universal_assets:
+      onnx:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-onnx-w8a8.zip
+        tool_versions:
+          onnx_runtime: 1.27.1
+          qairt: 2.45.0.260326154327
+      qnn_dlc:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-qnn_dlc-w8a8.zip
+        tool_versions:
+          qairt: 2.45.0.260326154327
+      tflite:
+        s3_key: pre_release_assets/gh_actions/31243409179/detectron2_detection-tflite-w8a8.zip
+        tool_versions:
+          qairt: 2.45.0.260326154327

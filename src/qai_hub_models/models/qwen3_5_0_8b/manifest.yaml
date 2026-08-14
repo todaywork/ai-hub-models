@@ -1,0 +1,54 @@
+name: Qwen3.5-0.8B
+id: qwen3_5_0_8b
+status: published
+headline: Ultra-compact 0.8B parameter model from the Qwen3.5 series for edge deployment.
+domain: Generative AI
+description: Qwen3.5 is the latest multilingual language model series from Alibaba
+  Cloud with improved reasoning and instruction-following capabilities over Qwen3.
+use_case: Text Generation
+tags:
+- llm
+- vlm
+- generative-ai
+research_paper: https://qwen.ai/blog?id=qwen3.5
+research_paper_title: 'Qwen3.5: Towards Native Multimodal Agents'
+license: https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/main/LICENSE
+source_repo: https://huggingface.co/Qwen/Qwen3.5-0.8B
+technical_details:
+  Model architecture: Transformer with GQA and SwiGLU
+  Supported languages: 100+ languages and dialects
+  TTFT: Time To First Token is the time it takes to generate the first response token.
+    This is expressed as a range because it varies based on the length of the prompt.
+  Response Rate: Rate of response generation after the first response token.
+applicable_scenarios:
+- Dialogue
+- Content Generation
+related_models:
+- qwen3_5_2b
+- qwen3_0_6b
+form_factors:
+- Phone
+- Tablet
+- IoT
+has_static_banner: true
+has_animated_banner: true
+license_type: apache-2.0
+dataset: []
+restrict_model_sharing: false
+model_type_llm: true
+llm_details:
+  call_to_action: Download and View Readme
+  geniex_llamacpp_compatible: true
+  genie_compatible: false
+runtime_technical_details:
+  geniex_llamacpp:
+    model_infer_id: unsloth/Qwen3.5-0.8B-GGUF
+    Quantization Type: Q4_0 (GGUF)
+    Model Size: 507 MB
+    Supported Input Modalities: image, text
+    Supported Output Modalities: text
+supported_precisions:
+- q4_0
+skip_example_usage: true
+orchestrator_runtimes:
+- geniex_llamacpp

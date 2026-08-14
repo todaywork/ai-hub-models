@@ -1,0 +1,29 @@
+metrics:
+- benchmark_value: 0.0345
+  dataset_link: https://1drv.ms/u/s!AiWjZ1LamlxzdmYbSkHpPYhI8Ms
+  dataset_name: cofw
+  dataset_split_description: COFW train or test split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 0.0335
+        qnn_dlc:
+          partial_metric: 0.0335
+        tflite:
+          partial_metric: 0.0335
+      w8a8:
+        onnx:
+          partial_metric: 0.0335
+        qnn_dlc:
+          partial_metric: 0.0335
+        tflite:
+          partial_metric: 0.0335
+  metric_description: Average keypoint error normalized by inter-ocular distance (COFW dataset). Lower is better.
+  metric_enablement_threshold: 0.01
+  metric_name: Normalized Mean Error
+  metric_range:
+    min: 0.0
+  metric_unit: NME
+  num_partial_samples: 507
+  partial_torch_metric: 0.0335

@@ -1,0 +1,22 @@
+metrics:
+- dataset_link: https://github.com/IIGROUP/MM-CelebA-HQ-Dataset
+  dataset_name: celeb_ahq
+  dataset_split_description: validation split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 0.948
+        qnn_dlc:
+          partial_metric: 0.948
+        tflite:
+          partial_metric: 0.946
+  metric_description: A measure of the perceived quality difference between two images.
+  metric_enablement_threshold: 0.1
+  metric_name: Structural Similarity
+  metric_range:
+    max: 1.0
+    min: 0.0
+  metric_unit: SSIM
+  num_partial_samples: 100
+  partial_torch_metric: 0.951

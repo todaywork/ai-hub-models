@@ -1,0 +1,34 @@
+metrics:
+- dataset_link: https://host.robots.ox.ac.uk/pascal/VOC/voc2012/
+  dataset_name: voc_segmentation
+  dataset_split_description: validation split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 69.4
+        qnn_dlc:
+          partial_metric: 69.4
+        tflite:
+          partial_metric: 69.4
+      w8a16:
+        onnx:
+          partial_metric: 68.4
+        qnn_dlc:
+          partial_metric: 68.4
+      w8a8:
+        onnx:
+          partial_metric: 68.3
+        qnn_dlc:
+          partial_metric: 68.3
+        tflite:
+          partial_metric: 68.3
+  metric_description: Overlap of predicted and expected segmentation divided by the union size.
+  metric_enablement_threshold: 10.0
+  metric_name: Mean Intersection Over Union
+  metric_range:
+    max: 100.0
+    min: 0.0
+  metric_unit: mIOU
+  num_partial_samples: 400
+  partial_torch_metric: 69.3

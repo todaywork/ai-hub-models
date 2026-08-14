@@ -1,0 +1,58 @@
+{# Template for scorecard regression GitHub issue body.
+   Column names come from PrettyTable definitions in performance_diff.py
+   and numerics_diff.py — this template renders them dynamically. #}
+{%- macro _cell(c) -%}
+{% if c.run_id %}Run {{ c.run_id }} · {{ c.date }}{% if c.qairt %} · QAIRT {{ c.qairt }}{% endif %}{% else %}—{% endif %}
+{%- endmacro -%}
+# Scorecard Regressions (2x+)
+
+Date: {{ today }}
+
+{% if context %}
+## Scorecard Context
+
+|          | Dev | Prod |
+| -------- | --- | ---- |
+| Latest   | {{ _cell(context.dev_latest) }} | {{ _cell(context.prod_latest) }} |
+| Previous | {{ _cell(context.dev_previous) }} | {{ _cell(context.prod_previous) }} |
+
+_This report: **{{ context.current_env|capitalize }}** scorecard, comparing against the previous **{{ context.current_env|capitalize }}** run._
+
+{% endif %}
+{% if perf_regressions %}
+## Performance Regressions
+
+| {% for col in perf_regressions[0].keys() %}{{ col }} | {% endfor %}
+
+| {% for col in perf_regressions[0].keys() %}--- | {% endfor %}
+
+{% for r in perf_regressions %}
+| {% for val in r.values() %}{{ val }} | {% endfor %}
+
+{% endfor %}
+{% if perf_dropped %}
+_…and {{ perf_dropped }} more performance regression(s) omitted to fit GitHub's issue body size limit. See the [Performance Diff]({{ perf_diff_url }}) artifact for the full list._
+{% endif %}
+{% endif %}
+{% if numerics_regressions %}
+## Numerics Regressions
+
+| {% for col in numerics_regressions[0].keys() %}{{ col }} | {% endfor %}
+
+| {% for col in numerics_regressions[0].keys() %}--- | {% endfor %}
+
+{% for r in numerics_regressions %}
+| {% for val in r.values() %}{{ val }} | {% endfor %}
+
+{% endfor %}
+{% if numerics_dropped %}
+_…and {{ numerics_dropped }} more numerics regression(s) omitted to fit GitHub's issue body size limit. See the [Numerics Diff]({{ numerics_diff_url }}) artifact for the full list._
+{% endif %}
+{% endif %}
+## Links
+- [Scorecard Run]({{ run_url }})
+- [Performance Diff]({{ perf_diff_url }})
+- [Numerics Diff]({{ numerics_diff_url }})
+
+---
+Auto-created by scorecard regression detection

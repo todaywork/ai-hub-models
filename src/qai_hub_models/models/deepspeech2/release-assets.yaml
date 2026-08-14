@@ -1,0 +1,6 @@
+precisions:
+  float:
+    universal_assets:
+      tflite:
+        s3_key: pre_release_assets/gh_actions/31243409179/deepspeech2-tflite-float.zip
+        tool_versions: {}

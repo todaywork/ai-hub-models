@@ -1,0 +1,26 @@
+metrics:
+- dataset_link: http://datasets.d2.mpi-inf.mpg.de/MPIIGaze/MPIIGaze.tar.gz
+  dataset_name: mpii_gaze
+  dataset_split_description: evaluation subset
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 14.7
+        qnn_dlc:
+          partial_metric: 14.7
+        tflite:
+          partial_metric: 14.7
+      w8a16:
+        onnx:
+          partial_metric: 14.3
+        qnn_dlc:
+          partial_metric: 14.3
+  metric_description: Mean angular error between predicted and ground truth gaze directions. Lower is better.
+  metric_enablement_threshold: 5.0
+  metric_name: Mean Angular Error
+  metric_range:
+    min: 0.0
+  metric_unit: MAE (Degrees)
+  num_partial_samples: 500
+  partial_torch_metric: 14.7

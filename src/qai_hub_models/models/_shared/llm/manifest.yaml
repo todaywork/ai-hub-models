@@ -1,0 +1,7 @@
+# Shared folder dependencies
+templates:
+  - lm_driver
+datasets:
+  - mmlu
+  - prompts
+  - wikitext

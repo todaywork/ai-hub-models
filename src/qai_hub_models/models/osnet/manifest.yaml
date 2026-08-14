@@ -1,0 +1,55 @@
+applicable_scenarios:
+- Multi-camera person tracking
+- Retail analytics
+- Building access and security monitoring
+dataset:
+- Market-1501
+datasets:
+- reid
+description: OSNet is a compact convolutional architecture for person re-identification. It extracts discriminative embeddings that can be compared with cosine similarity for person matching across camera views.
+disabled_paths:
+  w8a8:
+    onnx:
+      scorecard_accuracy_failure: Torch and On-device accuracy diff (-27.900 mAP) above threshold (10.0 mAP)
+domain: Computer Vision
+external_repos:
+  deep_person_reid:
+    commit_sha: f8cd150fdf77e8d9e1ed143b7f308c2c609ded50
+    repo_url: https://github.com/KaiyangZhou/deep-person-reid.git
+form_factors:
+- Phone
+- Tablet
+- IoT
+has_on_target_demo: true
+headline: Omni-scale person re-identification network for robust identity embeddings.
+id: osnet
+license: https://github.com/KaiyangZhou/deep-person-reid/blob/master/LICENSE
+license_type: mit
+name: OSNet
+numerics_benchmark:
+  dataset_name: Market-1501
+  metric_name: Mean Average Precision
+  source: https://github.com/KaiyangZhou/deep-person-reid/blob/master/docs/MODEL_ZOO.md
+  unit: mAP
+  value: 84.51
+related_models:
+- cavaface
+research_paper: https://arxiv.org/abs/1905.00953
+research_paper_title: Omni-Scale Feature Learning for Person Re-Identification
+source_repo: https://github.com/KaiyangZhou/deep-person-reid
+status: pending
+supported_precisions:
+- float
+- w8a8
+tags:
+- backbone
+- real-time
+technical_details:
+  Input resolution: 256x128
+  Model checkpoint: osnet_x1_0_market_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip.pth
+  Model size (float): 8.69 MB
+  Model size (w8a8): 3.57 MB
+  Number of parameters: 2.68M
+templates:
+- reid
+use_case: Video Object Tracking

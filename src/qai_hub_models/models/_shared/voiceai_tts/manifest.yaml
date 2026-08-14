@@ -1,0 +1,5 @@
+# Shared folder dependencies
+templates:
+  - hf_whisper
+datasets:
+  - common_voice

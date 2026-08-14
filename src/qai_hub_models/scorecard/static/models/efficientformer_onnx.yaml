@@ -1,0 +1,19 @@
+context: Efficientformer is a SOTA model of interest to the Auto BU. This model represents the out-of-box version of this model before any optimizationss or customizations are applied.
+domain: Computer Vision
+enabled_device_form_factors:
+- Auto
+hub_input_dataset_id: d91yjp8g9
+hub_input_dataset_ids_automated:
+  dev: do7m6jml9
+  prod: d91yjp8g9
+hub_model_id: mmrvdeexq
+hub_model_ids_automated:
+  dev: mn0l0l4zn
+  prod: mmrvdeexq
+id: efficientformer_onnx
+source: Originally available at https://github.com/snap-research/EfficientFormer.
+sponsors:
+- abhisgu@qti.qualcomm.com
+tags: []
+type: ONNX
+use_case: Image Classification

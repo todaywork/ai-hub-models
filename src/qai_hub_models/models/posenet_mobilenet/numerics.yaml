@@ -1,0 +1,34 @@
+metrics:
+- dataset_link: http://images.cocodataset.org/
+  dataset_name: coco_body
+  dataset_split_description: val2017 split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 47.2
+        qnn_dlc:
+          partial_metric: 47.2
+        tflite:
+          partial_metric: 47.2
+      w8a16_mixed_int16:
+        onnx:
+          partial_metric: 47.4
+        qnn_dlc:
+          partial_metric: 47.4
+      w8a8:
+        onnx:
+          partial_metric: 45.2
+        qnn_dlc:
+          partial_metric: 45.2
+        tflite:
+          partial_metric: 45.5
+  metric_description: Mean Average Precision (across predicted classes).
+  metric_enablement_threshold: 10.0
+  metric_name: Mean Average Precision
+  metric_range:
+    max: 100.0
+    min: 0.0
+  metric_unit: mAP
+  num_partial_samples: 1000
+  partial_torch_metric: 47.8

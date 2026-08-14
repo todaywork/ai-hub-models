@@ -1,0 +1,30 @@
+metrics:
+- benchmark_value: 78.5
+  dataset_link: https://www.image-net.org/
+  dataset_name: imagenet
+  dataset_split_description: validation split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 76.4
+        qnn_dlc:
+          partial_metric: 76.5
+        tflite:
+          partial_metric: 76.5
+      w8a8:
+        onnx:
+          partial_metric: 77.5
+        qnn_dlc:
+          partial_metric: 77.5
+        tflite:
+          partial_metric: 76.8
+  metric_description: Percentage of top 1 model predictions that are correct.
+  metric_enablement_threshold: 10.0
+  metric_name: Top-1 Accuracy
+  metric_range:
+    max: 100.0
+    min: 0.0
+  metric_unit: '%'
+  num_partial_samples: 1000
+  partial_torch_metric: 76.3

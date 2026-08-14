@@ -1,0 +1,69 @@
+applicable_scenarios:
+- Automotive
+- Autonomous Driving
+- Camera
+dataset:
+- cityscapes
+description: HRNet-W48-OCR is a machine learning model that can segment images from the Cityscape dataset. It has lightweight and hardware-efficient operations and thus delivers significant speedup on diverse hardware platforms
+disabled_paths:
+  float:
+    qnn_dlc:
+      scorecard_failure: 'Failing jobs: jg9doy4w5'
+    tflite:
+      scorecard_failure: 'Profiling jobs slower than 4000ms: jg9doyyl5'
+  w8a16:
+    onnx:
+      scorecard_failure: 'Profiling jobs slower than 4000ms: jp2eo9w6p'
+    qnn_dlc:
+      scorecard_failure: 'Profiling jobs slower than 4000ms: jp2eo94qp'
+domain: Computer Vision
+external_repos:
+  hrnet_semantic_seg:
+    commit_sha: 0bbb2880446ddff2d78f8dd7e8c4c610151d5a51
+    patches_filename: hrnet_semantic_seg_patches.diff
+    repo_url: https://github.com/HRNet/HRNet-Semantic-Segmentation.git
+form_factors:
+- Phone
+- Tablet
+- IoT
+has_animated_banner: true
+has_static_banner: true
+headline: Semantic segmentation in higher resolution.
+id: hrnet_w48_ocr
+license: https://github.com/HRNet/HRNet-Semantic-Segmentation/blob/HRNet-OCR/LICENSE
+license_type: bsd-3-clause
+name: HRNet-W48-OCR
+numerics_benchmark:
+  dataset_name: cityscapes
+  metric_name: Mean Intersection Over Union
+  source: https://github.com/HRNet/HRNet-Semantic-Segmentation
+  unit: mIOU
+  value: 81.6
+private_perf_form_factors:
+- Auto
+related_models:
+- ffnet_54s
+- ffnet_78s
+- deeplabv3_plus_mobilenet
+- ddrnet23_slim
+- efficientvit_l2_seg
+research_paper: https://arxiv.org/abs/1909.11065
+research_paper_title: 'Segmentation Transformer: Object-Contextual Representations for Semantic Segmentation'
+source_repo: https://github.com/HRNet/HRNet-Semantic-Segmentation
+status: published
+supported_precisions:
+- float
+- w8a16
+tags:
+- bu-auto
+- real-time
+technical_details:
+  Input resolution: 2048x1024
+  Model checkpoint: hrnet_ocr_cs_8162_torch11.pth
+  Model size (float): 268 MB
+  Model size (w8a16): 70.3 MB
+  Number of output classes: '19'
+  Number of parameters: 70.3M
+templates:
+- cityscapes_segmentation
+use_case: Semantic Segmentation

@@ -1,0 +1,157 @@
+precisions:
+  w4a16:
+    components:
+      Falcon3-7B-Instruct:
+        performance_metrics:
+          Dragonwing IQ-9075 EVK:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 233.481201171875
+                time_to_first_token_range_milliseconds:
+                  max: 5208.672
+                  min: 162.771
+                tokens_per_second: 10.775397300720215
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 642.618671
+                time_to_first_token_range_milliseconds:
+                  max: 6373.92
+                  min: 199.185
+                tokens_per_second: 10.51392
+          Dragonwing IQ-X7181:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 195.3125
+                time_to_first_token_range_milliseconds:
+                  max: 6227.04
+                  min: 194.595
+                tokens_per_second: 5.356301307678223
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 644.297464
+                time_to_first_token_range_milliseconds:
+                  max: 6357.312
+                  min: 198.666
+                tokens_per_second: 11.616615
+          Dragonwing Q-8750:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 312.7932434082031
+                time_to_first_token_range_milliseconds:
+                  max: 3888.672
+                  min: 121.521
+                tokens_per_second: 15.377281188964844
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 974.19895
+                time_to_first_token_range_milliseconds:
+                  max: 4204.48
+                  min: 131.39
+                tokens_per_second: 15.945022
+          Snapdragon 8 Elite Gen 5 QRD:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 385.3564453125
+                time_to_first_token_range_milliseconds:
+                  max: 3156.096
+                  min: 98.628
+                tokens_per_second: 17.845033645629883
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 1018.297534
+                time_to_first_token_range_milliseconds:
+                  max: 4022.4
+                  min: 125.7
+                tokens_per_second: 17.911517
+          Snapdragon 8 Elite QRD:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 312.7932434082031
+                time_to_first_token_range_milliseconds:
+                  max: 3888.672
+                  min: 121.521
+                tokens_per_second: 15.377281188964844
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 974.19895
+                time_to_first_token_range_milliseconds:
+                  max: 4204.48
+                  min: 131.39
+                tokens_per_second: 15.945022
+          Snapdragon X Elite CRD:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 195.3125
+                time_to_first_token_range_milliseconds:
+                  max: 6227.04
+                  min: 194.595
+                tokens_per_second: 5.356301307678223
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 644.297464
+                time_to_first_token_range_milliseconds:
+                  max: 6357.312
+                  min: 198.666
+                tokens_per_second: 11.616615
+          Snapdragon X2 Elite CRD:
+            genie:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 303.7666931152344
+                time_to_first_token_range_milliseconds:
+                  max: 4003.296
+                  min: 125.103
+                tokens_per_second: 24.13884735107422
+            geniex_qairt:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 1143.561659
+                time_to_first_token_range_milliseconds:
+                  max: 3581.792
+                  min: 111.931
+                tokens_per_second: 24.320367
+supported_chipsets:
+- qualcomm-snapdragon-8-elite-gen5
+- qualcomm-snapdragon-8-elite
+- qualcomm-snapdragon-x2-elite
+- qualcomm-snapdragon-x-elite
+- qualcomm-qcs7181
+- qualcomm-qcs8750
+- qualcomm-qcs9075
+supported_devices:
+- Snapdragon 8 Elite Gen 5 QRD
+- Snapdragon 8 Elite QRD
+- Samsung Galaxy S25
+- Samsung Galaxy S25 Ultra
+- Samsung Galaxy S25+
+- Dragonwing Q-8750
+- Snapdragon X2 Elite CRD
+- Snapdragon X Elite CRD
+- Dragonwing IQ-X7181
+- Dragonwing IQ-9075 EVK

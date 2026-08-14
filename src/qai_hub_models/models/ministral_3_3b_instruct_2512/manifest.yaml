@@ -1,0 +1,53 @@
+name: Ministral-3-3B-Instruct-2512
+id: ministral_3_3b_instruct_2512
+status: published
+headline: Efficient 3B parameter instruction-tuned model from Mistral AI.
+domain: Generative AI
+description: Ministral is a compact language model from Mistral AI designed for on-device
+  deployment, offering strong instruction-following capabilities with low latency.
+use_case: Text Generation
+tags:
+- llm
+- vlm
+- generative-ai
+research_paper: https://arxiv.org/abs/2601.08584
+research_paper_title: Ministral 3
+license: https://www.apache.org/licenses/LICENSE-2.0
+source_repo: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+technical_details:
+  Model architecture: Dense Transformer with Sliding Window Attention and Grouped
+    Query Attention (GQA).
+  Supported languages: English, French, German, Spanish, Italian, Portuguese
+  TTFT: Time To First Token is the time it takes to generate the first response token.
+    This is expressed as a range because it varies based on the length of the prompt.
+  Response Rate: Rate of response generation after the first response token.
+applicable_scenarios:
+- Dialogue
+- Content Generation
+related_models: []
+form_factors:
+- Phone
+- Tablet
+- IoT
+has_static_banner: true
+has_animated_banner: true
+license_type: apache-2.0
+dataset: []
+restrict_model_sharing: false
+model_type_llm: true
+llm_details:
+  call_to_action: Download and View Readme
+  geniex_llamacpp_compatible: true
+  genie_compatible: false
+runtime_technical_details:
+  geniex_llamacpp:
+    model_infer_id: unsloth/Ministral-3-3B-Instruct-2512-GGUF
+    Quantization Type: Q4_0 (GGUF)
+    Model Size: 2.05 GB
+    Supported Input Modalities: image, text
+    Supported Output Modalities: text
+supported_precisions:
+- q4_0
+skip_example_usage: true
+orchestrator_runtimes:
+- geniex_llamacpp

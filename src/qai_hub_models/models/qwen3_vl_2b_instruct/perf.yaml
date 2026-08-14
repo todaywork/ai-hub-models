@@ -1,0 +1,226 @@
+precisions:
+  q4_0:
+    components:
+      Qwen3-VL-2B-Instruct:
+        performance_metrics:
+          Dragonwing IQ-9075 EVK:
+            geniex_llamacpp:
+              llm_metrics:
+              - context_length: 512
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 108.235358
+                time_to_first_token_range_milliseconds:
+                  max: 4730.775
+                  min: 1182.69375
+                tokens_per_second: 1.882364
+              - context_length: 512
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 108.02139
+                time_to_first_token_range_milliseconds:
+                  max: 4740.155
+                  min: 1185.03875
+                tokens_per_second: 1.878065
+              - context_length: 512
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 675.482238
+                time_to_first_token_range_milliseconds:
+                  max: 758.319
+                  min: 189.57975
+                tokens_per_second: 19.881743
+          Dragonwing IQ-X7181:
+            geniex_llamacpp:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 291.062188
+                time_to_first_token_range_milliseconds:
+                  max: 14073.202
+                  min: 439.7875625
+                tokens_per_second: 15.733537
+              - context_length: 512
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 713.358189
+                time_to_first_token_range_milliseconds:
+                  max: 718.298
+                  min: 179.5745
+                tokens_per_second: 21.177916
+              - context_length: 4096
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 273.149158
+                time_to_first_token_range_milliseconds:
+                  max: 14996.079
+                  min: 468.62746875
+                tokens_per_second: 15.966534
+              - context_length: 512
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 692.862836
+                time_to_first_token_range_milliseconds:
+                  max: 739.439
+                  min: 184.85975
+                tokens_per_second: 20.103331
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 520.484747
+                time_to_first_token_range_milliseconds:
+                  max: 7870.038
+                  min: 245.9386875
+                tokens_per_second: 11.584063
+              - context_length: 512
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 797.500335
+                time_to_first_token_range_milliseconds:
+                  max: 642.459
+                  min: 160.61475
+                tokens_per_second: 24.308468
+          Dragonwing Q-8750:
+            geniex_llamacpp:
+              llm_metrics:
+              - context_length: 512
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 275.611554
+                time_to_first_token_range_milliseconds:
+                  max: 1857.963
+                  min: 464.49075
+                tokens_per_second: 41.543766
+              - context_length: 512
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 274.421945
+                time_to_first_token_range_milliseconds:
+                  max: 1865.895
+                  min: 466.47375
+                tokens_per_second: 42.711314
+              - context_length: 512
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 1146.088191
+                time_to_first_token_range_milliseconds:
+                  max: 446.891
+                  min: 111.72275
+                tokens_per_second: 34.032126
+          Snapdragon 8 Elite QRD:
+            geniex_llamacpp:
+              llm_metrics:
+              - context_length: 512
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 275.611554
+                time_to_first_token_range_milliseconds:
+                  max: 1857.963
+                  min: 464.49075
+                tokens_per_second: 41.543766
+              - context_length: 512
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 274.421945
+                time_to_first_token_range_milliseconds:
+                  max: 1865.895
+                  min: 466.47375
+                tokens_per_second: 42.711314
+              - context_length: 512
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 1146.088191
+                time_to_first_token_range_milliseconds:
+                  max: 446.891
+                  min: 111.72275
+                tokens_per_second: 34.032126
+          Snapdragon X Elite CRD:
+            geniex_llamacpp:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 291.062188
+                time_to_first_token_range_milliseconds:
+                  max: 14073.202
+                  min: 439.7875625
+                tokens_per_second: 15.733537
+              - context_length: 512
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 713.358189
+                time_to_first_token_range_milliseconds:
+                  max: 718.298
+                  min: 179.5745
+                tokens_per_second: 21.177916
+              - context_length: 4096
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 273.149158
+                time_to_first_token_range_milliseconds:
+                  max: 14996.079
+                  min: 468.62746875
+                tokens_per_second: 15.966534
+              - context_length: 512
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 692.862836
+                time_to_first_token_range_milliseconds:
+                  max: 739.439
+                  min: 184.85975
+                tokens_per_second: 20.103331
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 520.484747
+                time_to_first_token_range_milliseconds:
+                  max: 7870.038
+                  min: 245.9386875
+                tokens_per_second: 11.584063
+              - context_length: 512
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 797.500335
+                time_to_first_token_range_milliseconds:
+                  max: 642.459
+                  min: 160.61475
+                tokens_per_second: 24.308468
+          Snapdragon X2 Elite CRD:
+            geniex_llamacpp:
+              llm_metrics:
+              - context_length: 4096
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 539.292587
+                time_to_first_token_range_milliseconds:
+                  max: 7595.384
+                  min: 237.35575
+                tokens_per_second: 30.033638
+              - context_length: 512
+                desired_compute_unit: cpu
+                prefill_tokens_per_second: 1121.776263
+                time_to_first_token_range_milliseconds:
+                  max: 456.698
+                  min: 114.1745
+                tokens_per_second: 62.900994
+              - context_length: 4096
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 539.068375
+                time_to_first_token_range_milliseconds:
+                  max: 7598.541
+                  min: 237.45440625
+                tokens_per_second: 26.100461
+              - context_length: 512
+                desired_compute_unit: gpu
+                prefill_tokens_per_second: 1136.250153
+                time_to_first_token_range_milliseconds:
+                  max: 451.004
+                  min: 112.751
+                tokens_per_second: 64.127228
+              - context_length: 4096
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 1183.893385
+                time_to_first_token_range_milliseconds:
+                  max: 3460.292
+                  min: 108.134125
+                tokens_per_second: 20.902282
+              - context_length: 512
+                desired_compute_unit: npu
+                prefill_tokens_per_second: 1623.592833
+                time_to_first_token_range_milliseconds:
+                  max: 316.219
+                  min: 79.05475
+                tokens_per_second: 23.365032
+supported_chipsets:
+- qualcomm-snapdragon-8-elite
+- qualcomm-snapdragon-x2-elite
+- qualcomm-snapdragon-x-elite
+- qualcomm-qcs7181
+- qualcomm-qcs8750
+- qualcomm-qcs9075
+supported_devices:
+- Snapdragon X2 Elite CRD
+- Snapdragon X Elite CRD
+- Dragonwing IQ-X7181
+- Snapdragon 8 Elite QRD
+- Dragonwing Q-8750
+- Dragonwing IQ-9075 EVK

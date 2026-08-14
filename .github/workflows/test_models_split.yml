@@ -1,0 +1,274 @@
+name: Split Models for Testing
+
+on:
+  workflow_call:
+    inputs:
+      deployment:
+        description: Hub Deployment
+        default: prod
+        type: string
+
+      models:
+        description: Models to run. Model names match folder names in `src/qai_hub_models/models`. Comma separated.
+        type: string
+        default: all
+
+      test_devices:
+        description: Test Devices
+        default: default
+        type: string
+
+      test_runtimes:
+        description: Test Runtimes
+        default: default
+        type: string
+
+      test_precisions:
+        description: Test Precisions
+        default: default
+        type: string
+
+      runtime_versions:
+        description: 'QAIRT version + optional comma-separated overrides (e.g. "2.45,geniex_version=0.3.7"). See scripts/ci/parse_runtime_version.py.'
+        type: string
+        default: qaihm_default
+
+      test_scope:
+        # Options: unit, unit_and_compile, compile_only, perf, accuracy, perf_and_accuracy
+        description: Test Scope
+        type: string
+        default: perf
+
+      ignore_job_cache:
+        description: Force run profile jobs
+        default: true
+        type: boolean
+
+      ignore_known_failures:
+        description: Ignore known failures (do not fail tests for models with known issues)
+        default: true
+        type: boolean
+
+      max_models_per_split:
+        description: Maximum number of PyTorch models per split when auto-splitting
+        default: 30
+        type: number
+
+      max_num_splits:
+        description: Maximum number of PyTorch model splits to create (0 = no limit)
+        type: number
+        default: 0
+
+      sync_assets_branch:
+        description: Branch containing synced static asset configs
+        type: string
+        default: ''
+
+      python_version:
+        description: Python version for artifact naming
+        type: string
+        default: '3.10'
+
+      disable_override_workbench_job_timeout:
+        description: Disable shorter workbench job timeout used for QAIHM PRs.
+        default: false
+        type: boolean
+
+      force_kube:
+        description: Force GPU splits onto the kube ephemeral pod even if a -gpulv runner is online.
+        default: false
+        type: boolean
+
+env:
+  PYTHON_VERSION: ${{ inputs.python_version }}
+  VENV_PATH: build/ci-envs/qaihm-build
+  QAIHM_CI: 1
+
+jobs:
+  split_models:
+    name: Split Models
+    runs-on: [tetra-ubuntu-2204, self-hosted]
+    outputs:
+      cpu_matrix: ${{ steps.split.outputs.cpu_matrix }}
+      gpu_matrix: ${{ steps.split.outputs.gpu_matrix }}
+      has_cpu_splits: ${{ steps.split.outputs.has_cpu_splits }}
+      has_gpu_splits: ${{ steps.split.outputs.has_gpu_splits }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: CI Setup
+        uses: ./.github/actions/ci-setup
+        with:
+          sudo-password: ${{ secrets.TETRASERVICE_PASSWORD }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          venv-path: ${{ env.VENV_PATH }}
+
+      - name: Split Models
+        id: split
+        run: |
+          source "${{ env.VENV_PATH }}/bin/activate"
+          SPLIT_ARGS="--models ${{ inputs.models }} --max-models-per-pt-split ${{ inputs.max_models_per_split }} --stage job_submission"
+          if [[ "${{ inputs.max_num_splits }}" != "0" ]]; then
+            SPLIT_ARGS="$SPLIT_ARGS --max-num-pt-splits ${{ inputs.max_num_splits }}"
+          fi
+          if [[ "${{ inputs.test_scope }}" == "unit" ]]; then
+            SPLIT_ARGS="$SPLIT_ARGS --collapse-to-single-split"
+          fi
+          MATRIX=$(python -m qai_hub_models.scripts.split_torch_models $SPLIT_ARGS --output-format github)
+          GPU_MATRIX=$(echo "$MATRIX" | python -c "import sys, json; splits=json.load(sys.stdin); print(json.dumps([s for s in splits if (s.get('runs_on') or {}).get('group') == 'GPU']))")
+          CPU_MATRIX=$(echo "$MATRIX" | python -c "import sys, json; splits=json.load(sys.stdin); print(json.dumps([s for s in splits if (s.get('runs_on') or {}).get('group') != 'GPU']))")
+          echo "cpu_matrix=$CPU_MATRIX" >> "$GITHUB_OUTPUT"
+          echo "gpu_matrix=$GPU_MATRIX" >> "$GITHUB_OUTPUT"
+          HAS_GPU=$(echo "$GPU_MATRIX" | python -c "import sys, json; print('true' if json.load(sys.stdin) else 'false')")
+          HAS_CPU=$(echo "$CPU_MATRIX" | python -c "import sys, json; print('true' if json.load(sys.stdin) else 'false')")
+          echo "has_gpu_splits=$HAS_GPU" >> "$GITHUB_OUTPUT"
+          echo "has_cpu_splits=$HAS_CPU" >> "$GITHUB_OUTPUT"
+          echo "Splits: $MATRIX"
+          echo "GPU splits: $GPU_MATRIX"
+          echo "CPU splits: $CPU_MATRIX"
+
+  start_cpu_jobs:
+    name: Submit Jobs (${{ matrix.split.split_name }})
+    needs: split_models
+    if: ${{ !cancelled() && needs.split_models.result == 'success' && needs.split_models.outputs.has_cpu_splits == 'true' }}
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+    secrets: inherit
+    strategy:
+      matrix:
+        split: ${{ fromJson(needs.split_models.outputs.cpu_matrix) }}
+      fail-fast: false
+    uses: ./.github/workflows/test_models.yml
+    with:
+      deployment: ${{ inputs.deployment }}
+      models: ${{ matrix.split.models }}
+      test_devices: ${{ inputs.test_devices }}
+      test_runtimes: ${{ inputs.test_runtimes }}
+      test_precisions: ${{ inputs.test_precisions }}
+      runtime_versions: ${{ inputs.runtime_versions }}
+      test_scope: ${{ inputs.test_scope }}
+      ignore_job_cache: ${{ inputs.ignore_job_cache }}
+      ignore_known_failures: ${{ inputs.ignore_known_failures }}
+      split_name: ${{ matrix.split.split_name }}
+      runs_on: ${{ toJson(matrix.split.runs_on) }}
+      sync_assets_branch: ${{ inputs.sync_assets_branch }}
+      python_version: ${{ inputs.python_version }}
+      disable_override_workbench_job_timeout: ${{ inputs.disable_override_workbench_job_timeout }}
+
+  start_gpu_jobs:
+    name: Submit Jobs (${{ matrix.split.split_name }})
+    needs: split_models
+    if: ${{ !cancelled() && needs.split_models.result == 'success' && needs.split_models.outputs.has_gpu_splits == 'true' }}
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+      actions: read
+    secrets: inherit
+    strategy:
+      matrix:
+        split: ${{ fromJson(needs.split_models.outputs.gpu_matrix) }}
+      fail-fast: false
+    uses: ./.github/workflows/gpu_pod_lifecycle.yml
+    with:
+      is_test_models: true
+      force_kube: ${{ inputs.force_kube }}
+      deployment: ${{ inputs.deployment }}
+      models: ${{ matrix.split.models }}
+      test_devices: ${{ inputs.test_devices }}
+      test_runtimes: ${{ inputs.test_runtimes }}
+      test_precisions: ${{ inputs.test_precisions }}
+      runtime_versions: ${{ inputs.runtime_versions }}
+      test_scope: ${{ inputs.test_scope }}
+      ignore_job_cache: ${{ inputs.ignore_job_cache }}
+      ignore_known_failures: ${{ inputs.ignore_known_failures }}
+      split_name: ${{ matrix.split.split_name }}
+      sync_assets_branch: ${{ inputs.sync_assets_branch }}
+      python_version: ${{ inputs.python_version }}
+      disable_override_workbench_job_timeout: ${{ inputs.disable_override_workbench_job_timeout }}
+
+  combine_artifacts:
+    name: Combine Split Artifacts
+    needs: [split_models, start_cpu_jobs, start_gpu_jobs]
+    if: ${{ !cancelled() && needs.split_models.result == 'success' }}
+    runs-on: [tetra-ubuntu-2204, self-hosted]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: CI Setup
+        uses: ./.github/actions/ci-setup
+        with:
+          sudo-password: ${{ secrets.TETRASERVICE_PASSWORD }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          venv-path: ${{ env.VENV_PATH }}
+
+      - name: Download All Split Artifacts
+        if: ${{ inputs.test_scope != 'unit' }}
+        uses: actions/download-artifact@v8
+        with:
+          pattern: ${{ inputs.test_scope == 'unit_and_compile' && format('Test Cached Artifact (Flaky-Job-IDs, {0}, py{1}, *)', github.run_id, inputs.python_version) || format('Scorecard Cached Artifact (Flaky-Job-IDs, {0}, *)', github.run_id) }}
+          path: build/split-artifacts
+
+      - name: Combine Artifacts
+        if: ${{ inputs.test_scope != 'unit' }}
+        env:
+          QAIHM_TEST_MODELS: ${{ inputs.models }}
+        run: |
+          source "${{ env.VENV_PATH }}/bin/activate"
+          python -m qai_hub_models.scripts.combine_split_artifacts \
+            --input-dir build/split-artifacts \
+            --output-dir build/scorecard-yamls/${{ github.run_id }}
+
+      - name: Upload Combined Artifacts
+        if: ${{ inputs.test_scope != 'unit' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.test_scope == 'unit_and_compile' && format('Test Cached Artifact (Flaky-Job-IDs, {0}, py{1})', github.run_id, inputs.python_version) || format('Scorecard Cached Artifact (Flaky-Job-IDs, {0})', github.run_id) }}
+          path: build/scorecard-yamls/${{ github.run_id }}
+
+      - name: Delete Split Artifacts
+        if: ${{ inputs.test_scope != 'unit' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARTIFACT_PREFIX="${{ inputs.test_scope == 'unit_and_compile' && format('Test Cached Artifact (Flaky-Job-IDs, {0}, py{1}, ', github.run_id, inputs.python_version) || format('Scorecard Cached Artifact (Flaky-Job-IDs, {0}, ', github.run_id) }}"
+          gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts --paginate -q ".artifacts[] | select(.name | startswith(\"$ARTIFACT_PREFIX\")) | .id" | while read artifact_id; do
+            echo "Deleting artifact $artifact_id"
+            gh api -X DELETE repos/${{ github.repository }}/actions/artifacts/$artifact_id || true
+          done
+
+      - name: Download All Split Test Results
+        id: download_test_results
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: ${{ (inputs.test_scope == 'unit' || inputs.test_scope == 'unit_and_compile') && format('test-results-models-py{0}-*', inputs.python_version) || 'test-results-scorecard-models-*' }}
+          path: build/split-test-results
+
+      - name: Combine JUnit XML Files
+        id: combine_test_results
+        if: ${{ steps.download_test_results.outcome == 'success' }}
+        run: |
+          source "${{ env.VENV_PATH }}/bin/activate"
+          python scripts/combine_junit_xml.py \
+            --junit-xml build/split-test-results \
+            --output build/combined-test-results/qaihm-model-tests-junit.xml
+
+      - name: Upload Combined Test Results
+        if: ${{ steps.combine_test_results.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ (inputs.test_scope == 'unit' || inputs.test_scope == 'unit_and_compile') && format('test-results-models-py{0}', inputs.python_version) || 'test-results-scorecard-models' }}
+          path: build/combined-test-results
+
+      - name: Delete Split Test Results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARTIFACT_PREFIX="${{ (inputs.test_scope == 'unit' || inputs.test_scope == 'unit_and_compile') && format('test-results-models-py{0}-', inputs.python_version) || 'test-results-scorecard-models-' }}"
+          gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts --paginate -q ".artifacts[] | select(.name | startswith(\"$ARTIFACT_PREFIX\")) | .id" | while read artifact_id; do
+            echo "Deleting artifact $artifact_id"
+            gh api -X DELETE repos/${{ github.repository }}/actions/artifacts/$artifact_id || true
+          done

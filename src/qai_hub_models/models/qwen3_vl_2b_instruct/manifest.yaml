@@ -1,0 +1,62 @@
+name: Qwen3-VL-2B-Instruct
+id: qwen3_vl_2b_instruct
+status: published
+headline: Multimodal 2B vision-language model capable of understanding text and images.
+domain: Generative AI
+description: Qwen3-VL is a vision-language model from Alibaba Cloud capable of understanding
+  both text and images for multimodal reasoning tasks such as visual question answering
+  and image captioning.
+use_case: Text Generation
+tags:
+- llm
+- vlm
+- generative-ai
+research_paper: https://arxiv.org/abs/2505.09388
+research_paper_title: Qwen3 Technical Report
+license: https://www.apache.org/licenses/LICENSE-2.0
+source_repo: https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct
+technical_details:
+  Model architecture: Transformer with ViT Vision Encoder, Grouped Query Attention
+    (GQA), and SwiGLU activation.
+  Supported languages: 100+ languages and dialects
+  TTFT: Time To First Token is the time it takes to generate the first response token.
+    This is expressed as a range because it varies based on the length of the prompt.
+  Response Rate: Rate of response generation after the first response token.
+applicable_scenarios:
+- Dialogue
+- Content Generation
+related_models:
+- qwen3_vl_4b_instruct
+- qwen2_5_vl_7b_instruct
+form_factors:
+- Phone
+- Tablet
+- IoT
+has_static_banner: true
+has_animated_banner: true
+license_type: apache-2.0
+dataset: []
+restrict_model_sharing: false
+model_type_llm: true
+llm_details:
+  call_to_action: Download and View Readme
+  geniex_llamacpp_compatible: true
+  genie_compatible: false
+runtime_technical_details:
+  geniex_llamacpp:
+    model_infer_id: unsloth/Qwen3-VL-2B-Instruct-GGUF
+    Quantization Type: Q4_0 (GGUF)
+    Model Size: 1.39 GB
+    Supported Input Modalities: image, text
+    Supported Output Modalities: text
+numerics_benchmark:
+  dataset_name: prompts
+  metric_name: LLM Response Grade
+  value: 97.4
+  unit: '%'
+  source: AI Hub Models Reference Eval
+supported_precisions:
+- q4_0
+skip_example_usage: true
+orchestrator_runtimes:
+- geniex_llamacpp

@@ -1,0 +1,23 @@
+metrics:
+- benchmark_value: 85.4
+  dataset_link: https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html
+  dataset_name: nyuv2
+  dataset_split_description: validation split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        onnx:
+          partial_metric: 85.4
+        qnn_dlc:
+          partial_metric: 85.4
+        tflite:
+          partial_metric: 85.4
+  metric_description: The percentage of pixels where the predicted depth is within 25% of the expected.
+  metric_enablement_threshold: 10.0
+  metric_name: Delta Threshold Accuracy
+  metric_range:
+    max: 100.0
+    min: 0.0
+  metric_unit: δ1
+  num_partial_samples: 100
+  partial_torch_metric: 85.4

@@ -1,0 +1,1471 @@
+precisions:
+  float:
+    components:
+      QuickSRNetLarge:
+        performance_metrics:
+          Arduino VENTUNO Q:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 10
+                min: 6
+              inference_time_milliseconds: 3.838
+              job_id: jprwxnw05
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 6
+                min: 0
+              inference_time_milliseconds: 3.631
+              job_id: jg9doxxl5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 10
+                min: 3
+              inference_time_milliseconds: 3.832
+              job_id: jgllw178g
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing IQ-8275 EVK:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 22
+                min: 0
+              inference_time_milliseconds: 11.853
+              job_id: jgllw1o8g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 28
+                min: 3
+              inference_time_milliseconds: 12.178
+              job_id: j5m89d4wp
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing IQ-9075 EVK:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 10
+                min: 7
+              inference_time_milliseconds: 3.355
+              job_id: jp2eoverp
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 7
+                min: 2
+              inference_time_milliseconds: 3.27
+              job_id: jgd26zze5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 9
+                min: 3
+              inference_time_milliseconds: 3.64
+              job_id: jgo8d4mxp
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing IQ-X7181:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 8
+                min: 8
+              inference_time_milliseconds: 1.997
+              job_id: jg9doxdl5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 0
+                min: 0
+              inference_time_milliseconds: 2.018
+              job_id: jp06ovd6p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing Q-8750:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 1.199
+              job_id: jgo8d44xp
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 23
+                min: 0
+              inference_time_milliseconds: 1.038
+              job_id: jpxx0d31p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 1.083
+              job_id: jgd26z0e5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          QCS8550 (Proxy):
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 2
+                min: 0
+              inference_time_milliseconds: 1.907
+              job_id: j579o79vg
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 12
+                min: 0
+              inference_time_milliseconds: 1.82
+              job_id: jgznz48kg
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 4
+                min: 0
+              inference_time_milliseconds: 2.138
+              job_id: jp81j48x5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA7255P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 22
+                min: 0
+              inference_time_milliseconds: 11.853
+              job_id: jgllw1o8g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 28
+                min: 3
+              inference_time_milliseconds: 12.178
+              job_id: j5m89d4wp
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8255P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 3.405
+              job_id: jgjq3wox5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 3.811
+              job_id: jpym87n7p
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8295P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 20
+                min: 0
+              inference_time_milliseconds: 3.928
+              job_id: jp36owxlp
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 3
+              inference_time_milliseconds: 4.207
+              job_id: jp2eovj4p
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8650P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 3.405
+              job_id: jgjq3wox5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 3.811
+              job_id: jpym87n7p
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8775P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 3.405
+              job_id: jgjq3wox5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 3.811
+              job_id: jpym87n7p
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S22 5G:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 44
+                min: 0
+              inference_time_milliseconds: 3.512
+              job_id: jp81j44x5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 42
+                min: 0
+              inference_time_milliseconds: 3.285
+              job_id: j5w4y186g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 45
+                min: 0
+              inference_time_milliseconds: 3.497
+              job_id: jpey6l415
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S24:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 39
+                min: 0
+              inference_time_milliseconds: 1.43
+              job_id: jgllw118g
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 37
+                min: 0
+              inference_time_milliseconds: 1.286
+              job_id: jgd26z8e5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 38
+                min: 0
+              inference_time_milliseconds: 1.446
+              job_id: jg9dox8l5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S25:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 1.199
+              job_id: jgo8d44xp
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 23
+                min: 0
+              inference_time_milliseconds: 1.038
+              job_id: jpxx0d31p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 1.083
+              job_id: jgd26z0e5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S26:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 22
+                min: 0
+              inference_time_milliseconds: 0.943
+              job_id: jpey6ll15
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.861
+              job_id: jprwxno95
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 28
+                min: 0
+              inference_time_milliseconds: 0.878
+              job_id: jp43e98v5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon X Elite CRD:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 8
+                min: 8
+              inference_time_milliseconds: 1.997
+              job_id: jg9doxdl5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 0
+                min: 0
+              inference_time_milliseconds: 2.018
+              job_id: jp06ovd6p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon X2 Elite CRD:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 8
+                min: 8
+              inference_time_milliseconds: 1.206
+              job_id: j5w4y143g
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 0
+                min: 0
+              inference_time_milliseconds: 1.237
+              job_id: jgk869o2g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon XR2 Gen 2:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 44
+                min: 0
+              inference_time_milliseconds: 3.512
+              job_id: jp81j44x5
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 42
+                min: 0
+              inference_time_milliseconds: 3.285
+              job_id: j5w4y186g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 45
+                min: 0
+              inference_time_milliseconds: 3.497
+              job_id: jpey6l415
+              job_status: Passed
+              layer_counts:
+                npu: 33
+                total: 33
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+  w8a8:
+    components:
+      QuickSRNetLarge:
+        performance_metrics:
+          Arduino VENTUNO Q:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 4
+                min: 0
+              inference_time_milliseconds: 0.874
+              job_id: jp2eovorp
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 0
+              inference_time_milliseconds: 0.763
+              job_id: jgo8d4lqp
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 4
+                min: 0
+              inference_time_milliseconds: 0.825
+              job_id: j5qv4myng
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing IQ-8275 EVK:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 2.119
+              job_id: jp81j4ek5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 2.196
+              job_id: jp16ovj85
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing IQ-9075 EVK:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 0
+              inference_time_milliseconds: 1.009
+              job_id: jpym8788p
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 2
+                min: 0
+              inference_time_milliseconds: 0.783
+              job_id: jpv7292kp
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 0
+              inference_time_milliseconds: 0.898
+              job_id: jp36ow93p
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing IQ-X7181:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 3
+              inference_time_milliseconds: 0.782
+              job_id: jp43e9e85
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 0
+                min: 0
+              inference_time_milliseconds: 0.759
+              job_id: jpym87o8p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing Q-6690 MTP:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 144
+                min: 2
+              inference_time_milliseconds: 9.027
+              job_id: jgnk171kg
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 135
+                min: 0
+              inference_time_milliseconds: 8.337
+              job_id: j56wod86g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 137
+                min: 0
+              inference_time_milliseconds: 8.559
+              job_id: jpym87x8p
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing Q-7790:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 1.105
+              job_id: jp16ovo85
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 22
+                min: 0
+              inference_time_milliseconds: 0.909
+              job_id: jp43e9y85
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.969
+              job_id: jgo8d48qp
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing Q-8750:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 29
+                min: 0
+              inference_time_milliseconds: 0.386
+              job_id: jg9doxow5
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.372
+              job_id: jp16ovn85
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.406
+              job_id: j56wodw6g
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Dragonwing RB3 Gen 2 Vision Kit:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 0
+              inference_time_milliseconds: 3.146
+              job_id: j5m89d9dp
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 2
+                min: 0
+              inference_time_milliseconds: 3.062
+              job_id: jgllw1yjg
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 0
+              inference_time_milliseconds: 2.95
+              job_id: jprwxn005
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          QCS8550 (Proxy):
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 0
+              inference_time_milliseconds: 0.781
+              job_id: jprwxnx05
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 2
+                min: 0
+              inference_time_milliseconds: 0.661
+              job_id: jp36owz3p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 1
+                min: 0
+              inference_time_milliseconds: 0.789
+              job_id: jp81j4xk5
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA7255P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 2.119
+              job_id: jp81j4ek5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 2.196
+              job_id: jp16ovj85
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8255P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 0.856
+              job_id: j5qv4mlng
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 27
+                min: 0
+              inference_time_milliseconds: 0.994
+              job_id: j5m89dmdp
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8295P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 21
+                min: 0
+              inference_time_milliseconds: 1.379
+              job_id: jgk8692wg
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 1.48
+              job_id: jp43e9185
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8650P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 0.856
+              job_id: j5qv4mlng
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 27
+                min: 0
+              inference_time_milliseconds: 0.994
+              job_id: j5m89dmdp
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          SA8775P ADP:
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 0.856
+              job_id: j5qv4mlng
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 27
+                min: 0
+              inference_time_milliseconds: 0.994
+              job_id: j5m89dmdp
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S22 5G:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 41
+                min: 0
+              inference_time_milliseconds: 1.07
+              job_id: jgznz4zog
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 39
+                min: 0
+              inference_time_milliseconds: 0.82
+              job_id: jpey6l7o5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 40
+                min: 0
+              inference_time_milliseconds: 0.913
+              job_id: jgk8698wg
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S24:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 37
+                min: 0
+              inference_time_milliseconds: 0.501
+              job_id: j5w4y1y3g
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 34
+                min: 0
+              inference_time_milliseconds: 0.437
+              job_id: j5w4y1l3g
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 35
+                min: 0
+              inference_time_milliseconds: 0.503
+              job_id: jgllw1ljg
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S25:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 29
+                min: 0
+              inference_time_milliseconds: 0.386
+              job_id: jg9doxow5
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.372
+              job_id: jp16ovn85
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.406
+              job_id: j56wodw6g
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Samsung Galaxy S26:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 0.336
+              job_id: jgd26z6r5
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 0.275
+              job_id: jgnk17zkg
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 26
+                min: 0
+              inference_time_milliseconds: 0.3
+              job_id: jgjq3w7v5
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon 7 Gen 4 QRD:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 25
+                min: 0
+              inference_time_milliseconds: 1.105
+              job_id: jp16ovo85
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 22
+                min: 0
+              inference_time_milliseconds: 0.909
+              job_id: jp43e9y85
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 24
+                min: 0
+              inference_time_milliseconds: 0.969
+              job_id: jgo8d48qp
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon X Elite CRD:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 3
+              inference_time_milliseconds: 0.782
+              job_id: jp43e9e85
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 0
+                min: 0
+              inference_time_milliseconds: 0.759
+              job_id: jpym87o8p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon X2 Elite CRD:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 3
+                min: 3
+              inference_time_milliseconds: 0.356
+              job_id: jpxx0d03p
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 0
+                min: 0
+              inference_time_milliseconds: 0.401
+              job_id: jp06ovm9p
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+          Snapdragon XR2 Gen 2:
+            onnx:
+              estimated_peak_memory_range_mb:
+                max: 41
+                min: 0
+              inference_time_milliseconds: 1.07
+              job_id: jgznz4zog
+              job_status: Passed
+              layer_counts:
+                npu: 46
+                total: 46
+              primary_compute_unit: NPU
+              tool_versions:
+                onnx_runtime: 1.27.1
+                qairt: 2.45.0.260326154327
+            qnn_dlc:
+              estimated_peak_memory_range_mb:
+                max: 39
+                min: 0
+              inference_time_milliseconds: 0.82
+              job_id: jpey6l7o5
+              job_status: Passed
+              layer_counts:
+                npu: 31
+                total: 31
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 40
+                min: 0
+              inference_time_milliseconds: 0.913
+              job_id: jgk8698wg
+              job_status: Passed
+              layer_counts:
+                npu: 35
+                total: 35
+              primary_compute_unit: NPU
+              tool_versions:
+                qairt: 2.45.0.260326154327
+supported_chipsets:
+- qualcomm-snapdragon-8-elite-gen5
+- qualcomm-snapdragon-8-elite
+- qualcomm-snapdragon-x2-elite
+- qualcomm-snapdragon-x-elite
+- qualcomm-snapdragon-8gen3
+- qualcomm-snapdragon-8gen2
+- qualcomm-snapdragon-8gen1
+- qualcomm-snapdragon-888
+- qualcomm-snapdragon-x-plus-8-core
+- qualcomm-qcs6490
+- qualcomm-qcs8275
+- qualcomm-qcs8550-proxy
+- qualcomm-sa8775p
+- qualcomm-sa8650p
+- qualcomm-sa8255p
+- qualcomm-qcs8450
+- qualcomm-qcm6690
+- qualcomm-qcs5121
+- qualcomm-qcs7181
+- qualcomm-qcs7790
+- qualcomm-qcs8750
+- qualcomm-qcs9075
+- qualcomm-sa7255p
+- qualcomm-sa8295p
+- qualcomm-snapdragon-7gen4
+supported_devices:
+- Samsung Galaxy S26
+- Samsung Galaxy S26 Ultra
+- Samsung Galaxy S26+
+- Snapdragon 8 Elite Gen 5 QRD
+- Samsung Galaxy S25
+- Dragonwing Q-8750
+- Samsung Galaxy S25 Ultra
+- Samsung Galaxy S25+
+- Snapdragon 8 Elite QRD
+- Snapdragon X2 Elite CRD
+- Snapdragon X Elite CRD
+- Dragonwing IQ-X7181
+- Samsung Galaxy S24
+- Samsung Galaxy S24 Ultra
+- Samsung Galaxy S24+
+- Samsung Galaxy S23
+- Samsung Galaxy S23 Ultra
+- Samsung Galaxy S23+
+- Samsung Galaxy S22 5G
+- Snapdragon XR2 Gen 2
+- Samsung Galaxy S22 Ultra 5G
+- Samsung Galaxy S22+ 5G
+- Samsung Galaxy Tab S8
+- Xiaomi 12
+- Samsung Galaxy S21
+- Samsung Galaxy S21 Ultra
+- Snapdragon X Plus 8-Core CRD
+- Dragonwing IQ-X5121
+- Dragonwing RB3 Gen 2 Vision Kit
+- Arduino VENTUNO Q
+- QCS8550 (Proxy)
+- SA8775P ADP
+- SA8255P ADP
+- SA8650P ADP
+- Dragonwing Q-6690 MTP
+- Dragonwing IQ-9075 EVK
+- SA7255P ADP
+- Dragonwing IQ-8275 EVK
+- SA8295P ADP
+- Snapdragon 7 Gen 4 QRD
+- Dragonwing Q-7790

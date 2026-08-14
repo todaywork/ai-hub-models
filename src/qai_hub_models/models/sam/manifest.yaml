@@ -1,0 +1,43 @@
+applicable_scenarios:
+- Factory Automation
+- Robotic Navigation
+- Camera
+description: Transformer based encoder-decoder where prompts specify what to segment in an image thereby allowing segmentation without the need for additional training. The image encoder generates embeddings and the lightweight decoder operates on the embeddings for point and mask based image segmentation.
+disabled_paths:
+  float:
+    onnx:
+      scorecard_failure: 'Failing jobs: jgk8627yg'
+    qnn_dlc:
+      scorecard_failure: 'Failing jobs: jp43eyr25'
+    tflite:
+      scorecard_failure: 'Failing jobs: jpxx04j8p'
+domain: Computer Vision
+form_factors:
+- Phone
+- Tablet
+has_animated_banner: true
+has_on_target_demo: true
+has_static_banner: true
+headline: High-quality segmentation mask generation around any object in an image with simple input prompt.
+id: sam
+is_collection_model: true
+license: https://github.com/facebookresearch/segment-anything/blob/main/LICENSE
+license_type: apache-2.0
+name: Segment-Anything-Model
+post_pip_install_commands:
+- pip install git+https://github.com/facebookresearch/segment-anything.git@dca509f --use-pep517
+research_paper: https://arxiv.org/abs/2304.02643
+research_paper_title: Segment Anything
+source_repo: https://github.com/facebookresearch/segment-anything
+status: pending
+status_reason: No successful runtimes in scorecard (this field was auto-populated by the scorecard run)
+tags:
+- foundation
+technical_details:
+  Input resolution: 720p (720x1280)
+  Model checkpoint: vit_l
+  Model size (sam_decoder): 19.6 MB
+  Number of parameters (sam_decoder): 5.11M
+templates:
+- sam
+use_case: Semantic Segmentation

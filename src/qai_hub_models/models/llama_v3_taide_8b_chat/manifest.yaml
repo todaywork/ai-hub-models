@@ -1,0 +1,64 @@
+name: Llama3-TAIDE-LX-8B-Chat-Alpha1
+id: llama_v3_taide_8b_chat
+status: published
+headline: State-of-the-art large language model useful on a variety of language understanding and generation tasks.
+domain: Generative AI
+description: The Llama3-TAIDE-LX-8B-Chat-Alpha1 LLM model is based on Meta's released LLaMA3-8b model, fine-tuned on Traditional Chinese data, and enhanced for office tasks and multi-turn dialogue capabilities through instruction tuning. The TAIDE model is incorporating text and training materials from various fields in Taiwan to enhance the model's ability to respond in Traditional Chinese and perform specific tasks such as automatic summarization, writing emails, articles, and translating between Chinese and English.
+use_case: Text Generation
+tags:
+- llm
+- generative-ai
+applicable_scenarios:
+- Dialogue
+- Content Generation
+- Customer Support
+related_models:
+- llama_v3_8b_instruct
+form_factors:
+- Phone
+- Tablet
+- IoT
+has_static_banner: true
+has_animated_banner: true
+dataset: []
+technical_details:
+  Supported languages: English, Traditional Chinese
+  TTFT: Time To First Token is the time it takes to generate the first response token. This is expressed as a range because it varies based on the length of the prompt. The lower bound is for a short prompt (up to 128 tokens, i.e., one iteration of the prompt processor) and the upper bound is for a prompt using the full context length (4096 tokens).
+  Response Rate: Rate of response generation after the first response token.
+license_type: taide
+research_paper: https://ai.meta.com/blog/meta-llama-3/
+research_paper_title: 'LLaMA: Open and Efficient Foundation Language Models'
+source_repo: https://huggingface.co/taide/Llama3-TAIDE-LX-8B-Chat-Alpha1
+license: https://drive.google.com/file/d/1ICTxogjS9Bc2O3K1P9ZauQYVoruT13n5/view?pli=1
+restrict_model_sharing: true
+model_type_llm: true
+llm_details:
+  call_to_action: View Readme
+  genie_compatible: true
+  devices: {}
+runtime_technical_details:
+  geniex_qairt:
+    Input sequence length for Prompt Processor: '128'
+    Maximum context length: '4096'
+    Quantization Type: w4a16 + w8a16 (few layers)
+    Supported Input Modalities: text
+    Supported Output Modalities: text
+is_aimet: true
+supported_precisions:
+- w4a16
+is_collection_model: true
+requires_aot_prepare: true
+orchestrator_runtimes:
+- geniex_qairt
+- genie
+only_allow_orchestrator_runtimes: true
+local_device_deployment: true
+has_multi_graph: true
+separate_quantize_script: true
+templates:
+- llama3
+- llm
+- lm_driver
+post_pip_install_commands:
+- command: pip install onnxruntime-gpu==1.23.2 https://github.com/quic/aimet/releases/download/2.26.0/aimet_onnx-2.26.0+cu121-cp310-cp310-manylinux_2_34_x86_64.whl -f https://download.pytorch.org/whl/torch_stable.html
+  machine: gpu

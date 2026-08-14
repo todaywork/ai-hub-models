@@ -1,0 +1,11 @@
+# Shared folder dependencies
+templates:
+  - llm
+  - lm_driver
+  - qwen2_vl
+  - qwen3
+  - vlm
+datasets:
+  - imagenet
+  - mmmu
+  - prompts

@@ -1,0 +1,235 @@
+precisions:
+  float:
+    components:
+      DeepSpeech2:
+        performance_metrics:
+          Arduino VENTUNO Q:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 551
+                min: 67
+              inference_time_milliseconds: 12161.223
+              job_id: jpym8d34p
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Dragonwing IQ-8275 EVK:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 118
+                min: 109
+              inference_time_milliseconds: 18819.817
+              job_id: jp43ewrl5
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Dragonwing IQ-9075 EVK:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 550
+                min: 66
+              inference_time_milliseconds: 5239.743
+              job_id: jp06or0ep
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Dragonwing Q-8750:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 43
+                min: 30
+              inference_time_milliseconds: 3156.583
+              job_id: jg9dowev5
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          QCS8550 (Proxy):
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 62
+                min: 49
+              inference_time_milliseconds: 4150.669
+              job_id: jp2eomymp
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          SA7255P ADP:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 118
+                min: 109
+              inference_time_milliseconds: 18819.817
+              job_id: jp43ewrl5
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          SA8255P ADP:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 117
+                min: 107
+              inference_time_milliseconds: 14169.392
+              job_id: jgnk1evmg
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          SA8295P ADP:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 107
+                min: 97
+              inference_time_milliseconds: 9438.743
+              job_id: j5m89zxqp
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          SA8650P ADP:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 117
+                min: 107
+              inference_time_milliseconds: 14169.392
+              job_id: jgnk1evmg
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          SA8775P ADP:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 117
+                min: 107
+              inference_time_milliseconds: 14169.392
+              job_id: jgnk1evmg
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Samsung Galaxy S22 5G:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 220
+                min: 205
+              inference_time_milliseconds: 5872.379
+              job_id: jgjq3e485
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Samsung Galaxy S24:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 160
+                min: 147
+              inference_time_milliseconds: 4387.282
+              job_id: jgznzrk6g
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Samsung Galaxy S25:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 43
+                min: 30
+              inference_time_milliseconds: 3156.583
+              job_id: jg9dowev5
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Samsung Galaxy S26:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 121
+                min: 108
+              inference_time_milliseconds: 3371.983
+              job_id: jgd26oll5
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+          Snapdragon XR2 Gen 2:
+            tflite:
+              estimated_peak_memory_range_mb:
+                max: 220
+                min: 205
+              inference_time_milliseconds: 5872.379
+              job_id: jgjq3e485
+              job_status: Passed
+              layer_counts:
+                cpu: 316
+                total: 316
+              primary_compute_unit: CPU
+supported_chipsets:
+- qualcomm-snapdragon-8-elite-gen5
+- qualcomm-snapdragon-8-elite
+- qualcomm-snapdragon-8gen3
+- qualcomm-snapdragon-8gen2
+- qualcomm-snapdragon-8gen1
+- qualcomm-snapdragon-888
+- qualcomm-qcs8275
+- qualcomm-qcs8550-proxy
+- qualcomm-sa8775p
+- qualcomm-sa8650p
+- qualcomm-sa8255p
+- qualcomm-qcs8450
+- qualcomm-qcs8750
+- qualcomm-qcs9075
+- qualcomm-sa7255p
+- qualcomm-sa8295p
+supported_devices:
+- Samsung Galaxy S26
+- Samsung Galaxy S26 Ultra
+- Samsung Galaxy S26+
+- Snapdragon 8 Elite Gen 5 QRD
+- Samsung Galaxy S25
+- Dragonwing Q-8750
+- Samsung Galaxy S25 Ultra
+- Samsung Galaxy S25+
+- Snapdragon 8 Elite QRD
+- Samsung Galaxy S24
+- Samsung Galaxy S24 Ultra
+- Samsung Galaxy S24+
+- Samsung Galaxy S23
+- Samsung Galaxy S23 Ultra
+- Samsung Galaxy S23+
+- Samsung Galaxy S22 5G
+- Snapdragon XR2 Gen 2
+- Samsung Galaxy S22 Ultra 5G
+- Samsung Galaxy S22+ 5G
+- Samsung Galaxy Tab S8
+- Xiaomi 12
+- Samsung Galaxy S21
+- Samsung Galaxy S21 Ultra
+- Arduino VENTUNO Q
+- QCS8550 (Proxy)
+- SA8775P ADP
+- SA8255P ADP
+- SA8650P ADP
+- Dragonwing IQ-9075 EVK
+- SA7255P ADP
+- Dragonwing IQ-8275 EVK
+- SA8295P ADP

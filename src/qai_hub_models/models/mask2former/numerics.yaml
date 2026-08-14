@@ -1,0 +1,20 @@
+metrics:
+- dataset_link: https://cocodataset.org/#home
+  dataset_name: coco_panoptic_segmentation
+  dataset_split_description: val2017 split
+  device_metric:
+    Samsung Galaxy S25:
+      float:
+        precompiled_qnn_onnx:
+          partial_metric: 0.419
+        qnn_context_binary:
+          partial_metric: 0.419
+  metric_description: A measure of how well all objects in the image were correctly identified and segmented.
+  metric_enablement_threshold: 0.1
+  metric_name: Panoptic Quality
+  metric_range:
+    max: 1.0
+    min: 0.0
+  metric_unit: PQ
+  num_partial_samples: 100
+  partial_torch_metric: 0.423

@@ -1,0 +1,5 @@
+# Regional Llama3 variant (same arch as llama_v3_1_8b_instruct); out of the weekend rotation.
+skip_scorecard: true
+global_requirements_incompatible: true
+test_split: llm
+skip_evaluate: true

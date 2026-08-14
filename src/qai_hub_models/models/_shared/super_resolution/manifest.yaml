@@ -1,0 +1,4 @@
+# Shared folder dependencies
+datasets:
+  - bsd
+  - set14

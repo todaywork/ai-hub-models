@@ -1,0 +1,33 @@
+# Quantization Guide
+
+How to add quantized precision support (e.g., w8a8) to a model.
+
+## Prerequisites
+
+You need a dataset and evaluator. Check if existing ones fit your task (browse `qai_hub_models/datasets/` and the evaluators inside `qai_hub_models/models/_shared/<name>/` or per-model folders). If you need new ones, see `.claude/docs/onboarding/datasets-and-evaluators.md`.
+
+## Steps
+
+1. Add `eval_datasets()`, `calibration_dataset_name()`, and `get_evaluator()` methods to model.py — look at any existing model with quantization support for the pattern
+2. Add supported precisions to `manifest.yaml` (e.g., `w8a8`, `w8a16`)
+3. Re-run codegen to generate `evaluate.py`
+4. Run evaluation at both float and quantized precision
+5. Verify accuracy drop is acceptable
+
+## Verifying Accuracy
+
+Run the evaluate script at both float and quantized precision. Check that:
+- Float on-device accuracy matches torch (validates compilation correctness)
+- Quantized accuracy drop from float is small and acceptable for the task
+
+If the drop is too large, try `w8a16` or mixed precision (`w8a8_mixed_int16`).
+
+## Collection Models
+
+For collection models (encoder-decoder splits), each component needs to be quantized independently. The key pattern is in `app.py`: the App class takes individual callable components (not the collection model) and wires them together with pre/postprocessing. This same App is used for both torch evaluation and on-device inference — the evaluate script passes quantized on-device callables for each component, and the App handles running them in sequence. Look at existing quantized collection models in the repo for examples.
+
+## Tips
+
+- Pure CNNs (Conv + BN + ReLU) quantize well with minimal accuracy loss
+- Transformers with LayerNorm may need mixed precision for normalization layers
+- Always run float evaluation first before quantizing
