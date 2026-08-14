@@ -124,6 +124,12 @@ def quantize(
             "This quantization technique requires a CUDA GPU (V100/A100). Please re-try with GPU machine."
         )
 
+    if seq_len <= 0 or context_length % seq_len != 0:
+        raise ValueError(
+            f"context_length={context_length} must be evenly divisible by "
+            f"calibration_sequence_length={seq_len}."
+        )
+
     # Create the floating point model (skip if caller pre-created it)
     if fp_model is None:
         extra: dict[str, Any] = {}
@@ -186,6 +192,14 @@ def quantize(
         _skip_quantsim_creation=False,
     )
 
+    assert isinstance(model_quant, LLMDynamic_AIMETOnnx)
+    # Dynamic models are constructed with the 128/4096 defaults, while the
+    # calibration data below is generated with the CLI-requested shapes. Keep
+    # the accounting metadata in sync so SeqMSE/AdaScale convert samples to
+    # batches using the actual calibration sequence length.
+    model_quant.sequence_length = seq_len
+    model_quant.context_length = context_length
+
     # Determine how many samples we need
     num_max_samples = 0
     if num_samples is not None:
@@ -195,7 +209,6 @@ def quantize(
     if use_ada_scale and ada_scale_num_samples is not None:
         num_max_samples = max(num_max_samples, ada_scale_num_samples)
 
-    assert isinstance(model_quant, LLMDynamic_AIMETOnnx)
     calib_data = model_quant.get_calibration_data(
         num_samples=num_max_samples,
         sequence_length=seq_len,
